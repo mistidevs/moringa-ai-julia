@@ -1,20 +1,24 @@
 import sys
 import time
 
-def mid_square_iter(seed, mid_size=4, max_iters=1000):
+def mid_square_iter(seed, max_iters=10000000):
     """
     Run mid-square iterations starting from seed (any non-negative integer),
     printing each step and timing the entire process.
+    mid_size is automatically set to the number of digits in seed.
     """
     if seed < 0:
         raise ValueError("Seed must be a non-negative integer.")
-    
+
+    # mid_size = number of digits in seed
+    mid_size = len(str(seed))
+
     seen = set()
     number = seed
 
     start_time = time.time()
 
-    print(f"Start seed: {number}")
+    print(f"Start seed: {number} (mid_size = {mid_size})")
 
     for i in range(1, max_iters + 1):
         sq = number * number
@@ -50,14 +54,12 @@ def mid_square_iter(seed, mid_size=4, max_iters=1000):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python mid_square.py <seed> [mid_size] [max_iters]")
+        print("Usage: python mid_square.py <seed> [max_iters]")
     else:
         try:
             seed_val = int(sys.argv[1])
+            max_iters_val = int(sys.argv[2]) if len(sys.argv) > 2 else 10000000
 
-            mid_size_val = int(sys.argv[2]) if len(sys.argv) > 2 else 4
-            max_iters_val = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
-
-            mid_square_iter(seed_val, mid_size_val, max_iters_val)
+            mid_square_iter(seed_val, max_iters_val)
         except ValueError as e:
             print(f"Error: {e}")
